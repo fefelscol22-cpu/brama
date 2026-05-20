@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Будильник" />
+  <title>Будильник</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="top">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="date"></div>
+    </header>
+
+    <section class="alarms" id="alarms" aria-label="Список будильников"></section>
+
+    <button id="addBtn" class="fab" aria-label="Добавить будильник">+</button>
+
+    <dialog id="editor" class="editor">
+      <form method="dialog" id="editorForm">
+        <h2 id="editorTitle">Новый будильник</h2>
+
+        <label class="row">
+          <span>Время</span>
+          <input type="time" id="timeInput" required step="60" />
+        </label>
+
+        <label class="row">
+          <span>Название</span>
+          <input type="text" id="labelInput" maxlength="40" placeholder="Подъём" />
+        </label>
+
+        <fieldset class="days">
+          <legend>Повтор</legend>
+          <div class="day-row" id="dayRow"></div>
+        </fieldset>
+
+        <label class="row switch">
+          <span>Вибрация</span>
+          <input type="checkbox" id="vibrateInput" checked />
+        </label>
+
+        <label class="row">
+          <span>Звук</span>
+          <select id="soundInput">
+            <option value="beep">Бип</option>
+            <option value="chime">Колокольчик</option>
+            <option value="rise">Восход</option>
+            <option value="siren">Сирена</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="deleteBtn" class="danger" hidden>Удалить</button>
+          <button type="button" id="cancelBtn">Отмена</button>
+          <button type="button" id="saveBtn" class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="ringing" class="ringing" hidden>
+      <div class="ringing-inner">
+        <div class="ringing-time" id="ringingTime">--:--</div>
+        <div class="ringing-label" id="ringingLabel">Будильник</div>
+        <div class="ringing-actions">
+          <button id="snoozeBtn">Отложить 5 мин</button>
+          <button id="stopBtn" class="primary">Выключить</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint"></p>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
