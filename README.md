@@ -1,6 +1,6 @@
 # Brama Alarm
 
-Простое Android-приложение будильник на Kotlin.
+Простое Android-приложение будильник на Kotlin (Android 6.0+).
 
 ## Что умеет
 
